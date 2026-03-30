@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <!-- Anchor icon derived from Lucide (MIT License): https://lucide.dev/icons/anchor -->
+  <rect width="24" height="24" rx="5" fill="#030712"/>
+  <g stroke="#22d3ee" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="5" r="2" fill="none"/>
+    <path d="M12 7v14"/>
+    <path d="M5 14h14"/>
+    <path d="M8 17c1.5 3 6.5 3 8 0"/>
+  </g>
+</svg>
