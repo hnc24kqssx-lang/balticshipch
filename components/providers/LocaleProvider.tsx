@@ -19,7 +19,7 @@ type LocaleContextValue = {
 const LocaleContext = createContext<LocaleContextValue | null>(null);
 
 export function LocaleProvider({ children }: { children: React.ReactNode }) {
-  const [locale, setLocaleState] = useState<Locale>("pl");
+  const [locale, setLocaleState] = useState<Locale>("en");
   const [ready, setReady] = useState(false);
 
   useEffect(() => {

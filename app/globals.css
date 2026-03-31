@@ -21,6 +21,7 @@
     linear-gradient(180deg, #030712 0%, #0a1628 45%, #030712 100%);
 }
 
+
 @layer base {
   html {
     scroll-behavior: smooth;
@@ -65,6 +66,139 @@
   .animate-shimmer {
     animation: shimmer 1.2s ease-in-out infinite;
   }
+
+  /* ── Premium CTA button: border-glow + shimmer sweep (2025) ──────────────
+     Inspiracja: trend „border-reveal + neon glow" bez warstw generujących
+     prostokąty wewnątrz kapsuły.
+     - Spokojny stan: ciemne tło, subtelna obwódka
+     - Hover: obwódka świeci, outer-glow, jedno przejście shimmer
+     - Active: wciśnięcie
+     ─────────────────────────────────────────────────────────────────────── */
+  .shiny-cta {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;         /* potrzebne do obcięcia shimmera */
+    cursor: pointer;
+    outline-offset: 4px;
+    border: 1.5px solid rgba(34, 211, 238, 0.18);
+    background: linear-gradient(145deg, #07131a, #0c1d2a);
+    color: #dff5fb;
+    transition:
+      border-color 360ms ease,
+      box-shadow   360ms ease,
+      transform    180ms ease,
+      background   360ms ease;
+  }
+
+  /* Shimmer: ukryta taśma światła po lewej stronie */
+  .shiny-cta::before {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset-block: -10%;
+    width: 55%;
+    left: -65%;
+    border-radius: 50%;
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.04) 20%,
+      rgba(34, 211, 238, 0.18) 50%,
+      rgba(255, 255, 255, 0.04) 80%,
+      transparent 100%
+    );
+    transform: skewX(-12deg);
+    /* brak transition domyślnie — ruch uruchamia się tylko na :hover */
+    transition: none;
+    z-index: 1;
+  }
+
+  /* Delikatny górny highlight — stały, nie animowany */
+  .shiny-cta::after {
+    content: "";
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 255, 255, 0.07) 0%,
+      transparent 50%
+    );
+    z-index: 0;
+  }
+
+  .shiny-cta > span {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* ── Hover ── */
+  .shiny-cta:is(:hover, :focus-visible) {
+    border-color: rgba(34, 211, 238, 0.6);
+    background: linear-gradient(145deg, #091820, #0e2336);
+    box-shadow:
+      0 0 16px rgba(34, 211, 238, 0.2),
+      0 0 40px rgba(34, 211, 238, 0.07),
+      inset 0 0 14px rgba(34, 211, 238, 0.06);
+    transform: translateY(-2px);
+  }
+
+  /* Shimmer sweep uruchamia się tylko na hover */
+  .shiny-cta:is(:hover, :focus-visible)::before {
+    left: 120%;
+    transition: left 0.52s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* ── Active ── */
+  .shiny-cta:active {
+    transform: translateY(1px);
+    box-shadow:
+      0 0 8px rgba(34, 211, 238, 0.15),
+      inset 0 0 8px rgba(34, 211, 238, 0.05);
+  }
+
+  /* ── Warianty ── */
+  .shiny-cta-primary {
+    border-color: rgba(34, 211, 238, 0.28);
+    background: linear-gradient(145deg, #061419, #0b2231);
+    color: #e0f9ff;
+  }
+
+  .shiny-cta-primary:is(:hover, :focus-visible) {
+    border-color: rgba(34, 211, 238, 0.7);
+    background: linear-gradient(145deg, #082030, #0d2c3d);
+    box-shadow:
+      0 0 20px rgba(34, 211, 238, 0.28),
+      0 0 50px rgba(34, 211, 238, 0.09),
+      inset 0 0 16px rgba(34, 211, 238, 0.08);
+  }
+
+  .shiny-cta-secondary {
+    border-color: rgba(148, 163, 184, 0.2);
+    background: linear-gradient(145deg, #0d1322, #111827);
+    color: #e2e8f0;
+  }
+
+  .shiny-cta-secondary::before {
+    background: linear-gradient(
+      105deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.03) 20%,
+      rgba(125, 211, 252, 0.14) 50%,
+      rgba(255, 255, 255, 0.03) 80%,
+      transparent 100%
+    );
+  }
+
+  .shiny-cta-secondary:is(:hover, :focus-visible) {
+    border-color: rgba(125, 211, 252, 0.5);
+    background: linear-gradient(145deg, #111a28, #162034);
+    box-shadow:
+      0 0 16px rgba(125, 211, 252, 0.2),
+      0 0 40px rgba(125, 211, 252, 0.07),
+      inset 0 0 12px rgba(125, 211, 252, 0.05);
+  }
 }
 
 @keyframes shimmer {
@@ -75,6 +209,7 @@
     transform: translateX(100%);
   }
 }
+
 
 @keyframes testimonial-enter {
   from {
@@ -127,5 +262,12 @@
   .animate-menu-slide-down,
   .animate-menu-slide-up {
     animation: none;
+  }
+
+  .shiny-cta,
+  .shiny-cta::before,
+  .shiny-cta::after {
+    animation: none;
+    transition: none;
   }
 }

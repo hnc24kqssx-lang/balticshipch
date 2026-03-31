@@ -38,9 +38,9 @@ export function Services() {
           </div>
           <a
             href="#contact"
-            className="inline-flex w-fit items-center justify-center rounded-full border border-cyan-400/30 bg-white/5 px-6 py-2.5 text-sm font-semibold text-cyan-50 transition hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+            className="shiny-cta shiny-cta-secondary inline-flex w-fit items-center justify-center rounded-full px-6 py-2.5 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
           >
-            {locale === "pl" ? "Poproś o ofertę" : "Request a quote"}
+            <span>{locale === "pl" ? "Poproś o ofertę" : "Request a quote"}</span>
           </a>
         </Reveal>
 
@@ -57,7 +57,7 @@ export function Services() {
               fill
               sizes="(max-width: 1024px) 100vw, 55vw"
               className={cn("object-cover transition-opacity duration-500", mediaReady ? "opacity-100" : "opacity-0")}
-              onLoadingComplete={() => setMediaReady(true)}
+              onLoad={() => setMediaReady(true)}
             />
             <div className="absolute inset-0 bg-gradient-to-t from-marine-950 via-marine-950/40 to-transparent" />
             <button

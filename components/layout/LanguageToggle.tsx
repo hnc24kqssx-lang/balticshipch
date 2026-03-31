@@ -5,8 +5,8 @@ import type { Locale } from "@/lib/types";
 import { cn } from "@/lib/cn";
 
 const options: { id: Locale; label: string }[] = [
-  { id: "pl", label: "PL" },
   { id: "en", label: "EN" },
+  { id: "pl", label: "PL" },
 ];
 
 export function LanguageToggle({ className }: { className?: string }) {

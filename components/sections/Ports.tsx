@@ -74,42 +74,58 @@ export function Ports() {
           })}
         </div>
 
-        <Reveal className="mt-10">
-          <div className="glass-panel flex flex-col items-start gap-4 rounded-3xl p-6 sm:flex-row sm:items-center sm:justify-between">
-            <button
-              type="button"
-              onClick={() =>
-                open(
-                  "/company-photos/flota.png",
-                  locale === "pl" ? "Flota obsługiwanych jednostek" : "Fleet coverage",
-                )
-              }
-              aria-label={
-                locale === "pl"
-                  ? "Powiększ grafikę floty"
-                  : "Enlarge fleet illustration"
-              }
-              className="relative h-16 w-28 shrink-0 cursor-zoom-in overflow-hidden rounded-xl border border-white/10 bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              <Image
-                src="/company-photos/flota.png"
-                alt=""
-                fill
-                sizes="112px"
-                className="object-contain p-1"
-              />
-            </button>
-            <p className="text-sm text-slate-300 sm:max-w-xl">
-              {locale === "pl"
-                ? "Koordynujemy dostawy pod konkretne okno operacyjne — komunikacja z agentem, ochroną i logistyką nabrzeża."
-                : "We align deliveries to your operational window — coordinated with agents, security, and quay logistics."}
-            </p>
-            <a
-              href="#contact"
-              className="inline-flex rounded-full bg-white/10 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-white/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-            >
-              {locale === "pl" ? "Ustal termin dostawy" : "Book a delivery window"}
-            </a>
+        <Reveal className="mt-12">
+          <div className="glass-panel overflow-hidden rounded-3xl border border-white/10 p-6 sm:p-8 lg:p-10">
+            <div className="flex flex-col gap-8 lg:flex-row lg:items-stretch lg:gap-10">
+              <button
+                type="button"
+                onClick={() =>
+                  open(
+                    "/company-photos/flota.png",
+                    locale === "pl" ? "Flota i logistyka portowa" : "Fleet and port logistics",
+                  )
+                }
+                aria-label={
+                  locale === "pl"
+                    ? "Powiększ zdjęcie floty i logistyki"
+                    : "Enlarge fleet and logistics image"
+                }
+                className="group relative mx-auto w-full max-w-xl shrink-0 cursor-zoom-in overflow-hidden rounded-2xl border border-white/15 bg-marine-900/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 lg:mx-0 lg:max-w-none lg:w-[min(100%,440px)]"
+              >
+                <div className="relative aspect-[16/10] w-full min-h-[200px] sm:min-h-[240px] lg:aspect-[5/3] lg:min-h-[300px]">
+                  <Image
+                    src="/company-photos/flota.png"
+                    alt=""
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 440px"
+                    className="object-contain object-center p-4 transition duration-300 group-hover:scale-[1.02]"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-marine-950/50 via-transparent to-transparent"
+                    aria-hidden
+                  />
+                </div>
+              </button>
+
+              <div className="flex min-w-0 flex-1 flex-col justify-center gap-5">
+                <h3 className="font-display text-xl font-semibold leading-snug text-white sm:text-2xl">
+                  {copy.ctaStrip.title}
+                </h3>
+                <div className="space-y-4 text-sm leading-relaxed text-slate-300 sm:text-base">
+                  {copy.ctaStrip.paragraphs.map((p, i) => (
+                    <p key={i}>{p}</p>
+                  ))}
+                </div>
+                <div className="pt-1">
+                  <a
+                    href="#contact"
+                    className="shiny-cta shiny-cta-primary inline-flex items-center justify-center rounded-full px-7 py-3 text-sm font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:text-base"
+                  >
+                    <span>{copy.ctaStrip.button}</span>
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </Reveal>
       </div>

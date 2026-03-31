@@ -55,7 +55,7 @@ export function Certificates() {
                         "object-contain p-3 transition-opacity duration-500 group-hover:opacity-95",
                         loaded[item.src] ? "opacity-100" : "opacity-0",
                       )}
-                      onLoadingComplete={() =>
+                      onLoad={() =>
                         setLoaded((s) => ({ ...s, [item.src]: true }))
                       }
                     />
@@ -64,8 +64,8 @@ export function Certificates() {
                     </div>
                   </div>
                 </button>
-                <figcaption className="border-t border-white/10 px-4 py-3 text-xs text-slate-400">
-                  {locale === "pl" ? "Dokument referencyjny B2B" : "B2B reference document"}
+                <figcaption className="border-t border-white/10 px-4 py-3 text-xs leading-snug text-slate-400">
+                  {item.caption[locale]}
                 </figcaption>
               </figure>
             </Reveal>

@@ -1,13 +1,11 @@
 "use client";
 
-import dynamic from "next/dynamic";
+import { CookieConsentModal } from "./CookieConsentModal";
 
-const CookieConsentModal = dynamic(
-  () => import("./CookieConsentModal").then((m) => m.CookieConsentModal),
-  { ssr: false },
-);
-
-/** Ładuje modal cookies tylko po stronie klienta — stabilniejszy chunk Webpacka w dev. */
+/**
+ * Modal cookies — import statyczny (bez `next/dynamic`), żeby uniknąć dodatkowego chunka,
+ * który przy uszkodzonym `.next` potrafi dawać błędy typu „is not a function” w dev.
+ */
 export function CookieConsentDynamic() {
   return <CookieConsentModal />;
 }

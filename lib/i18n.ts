@@ -27,7 +27,7 @@ export function persistLocale(locale: Locale): void {
 }
 
 export function detectBrowserLocale(): Locale {
-  if (typeof navigator === "undefined") return "pl";
+  if (typeof navigator === "undefined") return "en";
   const lang = navigator.language?.slice(0, 2).toLowerCase();
-  return lang === "en" ? "en" : "pl";
+  return lang === "pl" ? "pl" : "en";
 }

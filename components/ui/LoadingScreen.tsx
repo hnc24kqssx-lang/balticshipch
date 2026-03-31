@@ -2,6 +2,8 @@
 
 import NextImage from "next/image";
 import { useEffect, useState } from "react";
+import { useHomePreloadGate } from "@/components/providers/HomePreloadGateProvider";
+import { useWelcomeGate } from "@/components/providers/WelcomeGateProvider";
 import { preloadImageUrls } from "@/lib/content";
 
 type LoadingScreenProps = {
@@ -13,6 +15,8 @@ type LoadingScreenProps = {
  */
 export function LoadingScreen({ children }: LoadingScreenProps) {
   const [ready, setReady] = useState(false);
+  const { setPreloadDone } = useHomePreloadGate();
+  const { hydrated, welcomeComplete } = useWelcomeGate();
 
   useEffect(() => {
     let cancelled = false;
@@ -27,14 +31,19 @@ export function LoadingScreen({ children }: LoadingScreenProps) {
 
     Promise.all(preloadImageUrls.map(preloadOne)).then(() => {
       if (!cancelled) {
-        requestAnimationFrame(() => setReady(true));
+        requestAnimationFrame(() => {
+          setReady(true);
+          setPreloadDone(true);
+        });
       }
     });
 
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [setPreloadDone]);
+
+  const showMain = ready && hydrated && welcomeComplete;
 
   return (
     <>
@@ -76,7 +85,10 @@ export function LoadingScreen({ children }: LoadingScreenProps) {
           </div>
         </div>
       </div>
-      <div className={ready ? "opacity-100" : "opacity-0"} aria-hidden={!ready}>
+      <div
+        className={`${showMain ? "opacity-100" : "pointer-events-none opacity-0"}`}
+        aria-hidden={!showMain}
+      >
         {children}
       </div>
     </>

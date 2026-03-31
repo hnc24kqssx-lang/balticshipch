@@ -1,0 +1,7 @@
+{"sessionId":"542500","location":"CookieConsentDynamic.tsx","message":"CookieConsent mounted","data":{},"timestamp":1774996243705,"hypothesisId":"H3"}
+{"sessionId":"542500","location":"app/page.tsx","message":"HomePage client mounted","data":{},"timestamp":1774996243704,"hypothesisId":"H4"}
+{"sessionId":"542500","location":"AppProviders.tsx","message":"AppProviders client mounted","data":{},"timestamp":1774996243705,"hypothesisId":"H4"}
+{"sessionId":"542500","location":"app/page.tsx","message":"HomePage client mounted","data":{},"timestamp":1774996268484,"hypothesisId":"H4"}
+{"sessionId":"542500","location":"CookieConsentDynamic.tsx","message":"CookieConsent mounted","data":{},"timestamp":1774996268485,"hypothesisId":"H3"}
+{"sessionId":"542500","location":"app/error.tsx","message":"Route error boundary","data":{"name":"ReferenceError"},"timestamp":1774996270958,"hypothesisId":"H2"}
+{"sessionId":"542500","location":"app/error.tsx","message":"Route error boundary","data":{"name":"ReferenceError"},"timestamp":1774996271131,"hypothesisId":"H2"}

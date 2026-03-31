@@ -179,6 +179,14 @@ export function getPortsCopy(locale: Locale) {
         { name: "Świnoujście", detail: "Dostawy i koordynacja z agentami" },
         { name: "Porty Bałtyku", detail: "Projekty pod uzgodnionym SLA" },
       ],
+      ctaStrip: {
+        title: "Dostawa w uzgodnionym oknie — bez niespodzianek na nabrzeżu",
+        paragraphs: [
+          "Koordynujemy cały łańcuch: od potwierdzenia dostępności towaru po dowóz na pokład w konkretnym oknie operacyjnym. Łączymy się z agentem portowym, ochroną i logistyką nabrzeża, żeby załoga i armator mieli jeden, jasny punkt kontaktu i potwierdzony ETA.",
+          "Dzięki temu ograniczacie ryzyko przestoju statku i kosztów ubocznych — dostajecie przewidywalny harmonogram i szybką reakcję, gdy w porcie coś się zmieni. Porozmawiajmy o Waszym rejsie: ustalimy termin dostawy pod Wasz SLA i budżet.",
+        ],
+        button: "Ustal termin dostawy",
+      },
     },
     en: {
       title: "Operational coverage",
@@ -188,6 +196,14 @@ export function getPortsCopy(locale: Locale) {
         { name: "Świnoujście", detail: "Deliveries and agent coordination" },
         { name: "Baltic ports", detail: "Projects under agreed SLA" },
       ],
+      ctaStrip: {
+        title: "Delivery in your agreed window — no quayside surprises",
+        paragraphs: [
+          "We coordinate the full chain: from stock confirmation to gangway delivery inside your operational window. We align with port agents, security, and quay logistics so owners and crew have one clear point of contact and a confirmed ETA.",
+          "That reduces idle time and secondary costs — you get a predictable schedule and fast reaction when the port picture shifts. Tell us about your next call: we’ll align the delivery window with your SLA and budget.",
+        ],
+        button: "Book a delivery window",
+      },
     },
   } as const;
   return c[locale];
@@ -298,9 +314,39 @@ export function getCertificatesCopy(locale: Locale) {
 }
 
 export const certificateImages = [
-  { src: "/company-photos/zaswiadczenie1.png", alt: { pl: "Zaświadczenie 1", en: "Certificate 1" } },
-  { src: "/company-photos/zaswiadczenie2.png", alt: { pl: "Zaświadczenie 2", en: "Certificate 2" } },
-  { src: "/company-photos/zaswiadczenie3.png", alt: { pl: "Zaświadczenie 3", en: "Certificate 3" } },
+  {
+    src: "/company-photos/zaswiadczenie1.png",
+    alt: {
+      pl: "Kod NATO podmiotu Gospodarczego — Baltic Ship Chandler",
+      en: "NATO Commercial and Government Entity (NCAGE) code — Baltic Ship Chandler",
+    },
+    caption: {
+      pl: "Kod NATO Podmiotu Gospodarczego.",
+      en: "NATO Commercial and Government Entity (NCAGE) code",
+    },
+  },
+  {
+    src: "/company-photos/zaswiadczenie2.png",
+    alt: {
+      pl: "Certyfikat ISO 9001:2015 wydany przez PRS — zaopatrzenie statków",
+      en: "ISO 9001:2015 certificate issued by PRS — ship supply",
+    },
+    caption: {
+      pl: "Certyfikat ISO 9001:2015 (Polski Rejestr Statków)",
+      en: "ISO 9001:2015 certificate (Polish Register of Shipping)",
+    },
+  },
+  {
+    src: "/company-photos/zaswiadczenie3.png",
+    alt: {
+      pl: "Certyfikat członkostwa Krajowej Izby Gospodarki Morskiej",
+      en: "National Chamber of Maritime Economy membership certificate",
+    },
+    caption: {
+      pl: "Certyfikat członkostwa Krajowej Izby Gospodarki Morskiej",
+      en: "National Chamber of Maritime Economy membership certificate",
+    },
+  },
 ] as const;
 
 export function getContactCopy(locale: Locale) {

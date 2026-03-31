@@ -110,9 +110,9 @@ export function Contact() {
               </p>
               <button
                 type="submit"
-                className="inline-flex w-full items-center justify-center rounded-full bg-gradient-to-r from-cyan-500 to-teal-500 px-8 py-3.5 text-base font-semibold text-marine-950 shadow-[0_0_32px_rgba(34,211,238,0.25)] transition hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:w-auto"
+                className="shiny-cta shiny-cta-primary inline-flex w-full items-center justify-center rounded-full px-8 py-3.5 text-base font-semibold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300 sm:w-auto"
               >
-                {copy.formSubmit}
+                <span>{copy.formSubmit}</span>
               </button>
               {sent && (
                 <p className="text-sm text-cyan-200" role="status">

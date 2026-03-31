@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useLayoutEffect, useState } from "react";
 import { useLocale } from "@/components/providers/LocaleProvider";
+import { useWelcomeGate } from "@/components/providers/WelcomeGateProvider";
 import { COOKIE_CONSENT_STORAGE_KEY, PRIVACY_POLICY_PATH } from "@/lib/cookies";
 import { getCookieConsentCopy } from "@/lib/legal";
 import { cn } from "@/lib/cn";
@@ -13,17 +14,19 @@ import { cn } from "@/lib/cn";
  */
 export function CookieConsentModal() {
   const { locale } = useLocale();
+  const { hydrated, welcomeComplete } = useWelcomeGate();
   const copy = getCookieConsentCopy(locale);
   /** `null` = przed odczytem localStorage (brak migania u osób z zapisaną zgodą). */
   const [blocking, setBlocking] = useState<boolean | null>(null);
 
   useLayoutEffect(() => {
+    if (!hydrated || !welcomeComplete) return;
     try {
       setBlocking(window.localStorage.getItem(COOKIE_CONSENT_STORAGE_KEY) !== "accepted");
     } catch {
       setBlocking(true);
     }
-  }, []);
+  }, [hydrated, welcomeComplete]);
 
   useEffect(() => {
     if (blocking === true) {
@@ -45,6 +48,7 @@ export function CookieConsentModal() {
     setBlocking(false);
   };
 
+  if (!hydrated || !welcomeComplete) return null;
   if (blocking !== true) return null;
 
   return (

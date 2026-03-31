@@ -52,8 +52,8 @@ export function Testimonials() {
             </h2>
             <p className="mt-3 max-w-xl text-slate-300">
               {locale === "pl"
-                ? "Wybrane referencje klientów — jak na stronie Baltic Ship Chandler."
-                : "Selected client references — aligned with Baltic Ship Chandler."}
+                ? "Głosy armatorów, biur i załóg — potwierdzona jakość dostaw i obsługi w porcie."
+                : "Feedback from shipowners, agencies, and crews — proven quality of supplies and port services"}
             </p>
           </div>
           <div className="flex gap-2">
